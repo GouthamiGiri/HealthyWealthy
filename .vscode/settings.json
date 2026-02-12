@@ -1,0 +1,16 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "pg local",
+            "database": "healthy_wealthy",
+            "username": "postgres",
+            "password": "anushree",
+            "connectionTimeout": 30
+        }
+    ]
+}

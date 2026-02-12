@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Wealthy - Healthy Food for a Wealthy Mood</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header with Navbar and Cart -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Healthy Wealthy</h1>
+            </div>
+            <nav class="navbar" id="navbar">
+                <a href="javascript:void(0)" class="nav-link" data-section="home">Home</a>
+                <a href="javascript:void(0)" class="nav-link" data-section="categories">Menu</a>
+                <a href="javascript:void(0)" class="nav-link" data-section="about">About Us</a>
+                <a href="javascript:void(0)" class="nav-link nav-link-highlight" data-section="contact">Contact Us</a>
+                <a href="javascript:void(0)" class="nav-link" data-section="faq">FAQ</a>
+            </nav>
+            <a href="tel:8618151189" class="header-phone" aria-label="Call us"><i class="fas fa-phone"></i>
+                8618151189</a>
+            <div class="cart-icon" id="cartIcon" style="display: none;">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu (hamburger) -->
+    <nav class="nav-menu" id="navMenu">
+        <ul>
+            <li><a href="javascript:void(0)" class="nav-link" data-section="home">Home</a></li>
+            <li><a href="javascript:void(0)" class="nav-link" data-section="categories">Menu</a></li>
+            <li><a href="javascript:void(0)" class="nav-link" data-section="about">About Us</a></li>
+            <li><a href="javascript:void(0)" class="nav-link nav-link-highlight" data-section="contact">Contact Us</a>
+            </li>
+            <li><a href="javascript:void(0)" class="nav-link" data-section="faq">FAQ</a></li>
+            <li class="nav-phone"><a href="tel:8618151189"><i class="fas fa-phone"></i> 8618151189</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <p class="bulk-order-msg">For bulk orders, call <a href="tel:8618151189">8618151189</a></p>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Home Section – Landing with green bg, wordings above, slider images -->
+    <section id="home" class="hero-section active-section">
+        <div class="hero-green-bg">
+            <div class="hero-content">
+                <h1 class="hero-title">Healthy Food for a Wealthy Mood</h1>
+                <p class="hero-subtitle">Nourish Your Body, Delight Your Soul</p>
+                <p class="hero-tagline">Fresh organic bowls, smoothies & combos made with love</p>
+                <div class="cta-buttons">
+                    <button class="cta-btn primary" onclick="showSection('categories')">Order Now</button>
+                </div>
+                <a href="tel:8618151189" class="hero-phone"><i class="fas fa-phone"></i> Call: 8618151189</a>
+            </div>
+            <div class="home-slider-wrap">
+                <div class="home-slider" id="homeSlider">
+                    <div class="slide"><img src="images/smoothy-1.jpg" alt="Smoothies"></div>
+                    <div class="slide"><img src="images/vegcombo1.jpeg" alt="Veg Combo"></div>
+                    <div class="slide"><img src="images/vegcombo2.jpeg" alt="Pizza Combo"></div>
+                    <div class="slide"><img src="images/vbowl-1.jpg" alt="Bowls"></div>
+                    <div class="slide"><img src="images/eggcombo1.jpg" alt="Egg Combo"></div>
+                    <div class="slide"><img src="images/nonvegcombo1.jpeg" alt="Non-Veg Combo"></div>
+                </div>
+                <button class="slider-btn slider-prev" id="sliderPrev" aria-label="Previous"><i
+                        class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn slider-next" id="sliderNext" aria-label="Next"><i
+                        class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Why Choose Us – on landing -->
+        <div class="container why-choose-us-section">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🌱</div>
+                    <h3>100% Organic</h3>
+                    <p>Sourced fresh from local farms</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💚</div>
+                    <h3>Healthy & Fresh</h3>
+                    <p>Prepared daily, no preservatives</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Quick Service</h3>
+                    <p>Fast preparation without compromise</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="reviews-section">
+            <div class="container">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p>"The Green Goddess Bowl is amazing! Fresh, filling, and delicious. My go-to lunch now."</p>
+                        <span class="reviewer">— Priya M.</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p>"Best healthy food in Mysuru. Love the smoothies and the combos. Highly recommend!"</p>
+                        <span class="reviewer">— Rahul K.</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p>"Finally, healthy food that tastes great. The paneer bowl and detox smoothie are my
+                            favorites."</p>
+                        <span class="reviewer">— Anitha S.</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p>"Organic, fresh, and affordable. The egg combos are perfect for a quick protein fix."</p>
+                        <span class="reviewer">— Vikram R.</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p>"Love the concept. Every visit is a treat. Call 8618151189 for any queries – they're super
+                            helpful!"</p>
+                        <span class="reviewer">— Meera L.</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p>"Clean ingredients, great taste. The chicken bowls are protein-packed and delicious."</p>
+                        <span class="reviewer">— Sanjay P.</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p>"Healthy Wealthy changed my eating habits. Can't recommend enough!"</p>
+                        <span class="reviewer">— Kavya N.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links: About, Contact, FAQ -->
+        <div class="landing-links">
+            <div class="container">
+                <h2 class="section-title">Explore</h2>
+                <div class="landing-links-grid">
+                    <a href="javascript:void(0)" class="landing-link-card" data-section="about">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>About Us</h3>
+                        <p>Our story & mission</p>
+                    </a>
+                    <a href="javascript:void(0)" class="landing-link-card highlight" data-section="contact">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3>Contact Us</h3>
+                        <p>Call 8618151189</p>
+                    </a>
+                    <a href="javascript:void(0)" class="landing-link-card" data-section="faq">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>FAQ</h3>
+                        <p>Common questions</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Selection Section (Menu - only slide after Home) -->
+    <section id="categories" class="categories-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title">Choose Your Category</h2>
+            <div class="category-grid">
+                <div class="category-card veg" data-category="veg">
+                    <div class="category-icon">🥗</div>
+                    <h3>Vegetarian</h3>
+                    <p>Pure Veg Pure Vibes</p>
+                </div>
+                <div class="category-card non-veg" data-category="non-veg">
+                    <div class="category-icon">🍗</div>
+                    <h3>Non-Vegetarian</h3>
+                    <p>Bold flavours, balanced plates</p>
+                </div>
+                <div class="category-card egg" data-category="egg">
+                    <div class="category-icon">🥚</div>
+                    <h3>Eggetarian</h3>
+                    <p>Protein-packed bowls</p>
+                </div>
+                <div class="category-card smoothies" data-category="smoothies">
+                    <div class="category-icon">🥤</div>
+                    <h3>Smoothies</h3>
+                    <p>Refreshing & Energizing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vegetarian Sub-Categories -->
+    <section id="veg-menu" class="menu-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title">Pure Veg, Pure Vibes</h2>
+            <button class="back-btn" onclick="showSection('categories')"><i class="fas fa-arrow-left"></i> Back</button>
+            <div class="sub-category-grid">
+                <div class="sub-category-card veg-color" onclick="showMenuItems('bowls', 'veg')">
+                    <img src="images/vegbowl.jpg" alt="Bowls">
+                    <h3>Bowls</h3>
+                    <p>Nutritious & Delicious</p>
+                </div>
+                <div class="sub-category-card veg-color" onclick="showMenuItems('combos', 'veg')">
+                    <img src="images/vegcombo.jpg" alt="Combos">
+                    <h3>Combos</h3>
+                    <p>Complete Meals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eggetarian Sub-Categories -->
+    <section id="egg-menu" class="menu-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title">Protein-packed, Egg-citing Bowls</h2>
+            <button class="back-btn" onclick="showSection('categories')"><i class="fas fa-arrow-left"></i> Back</button>
+            <div class="sub-category-grid">
+                <div class="sub-category-card egg-color" onclick="showMenuItems('egg-bowls', 'egg')">
+                    <img src="images/ebowl.jpeg" alt="Egg Bowls">
+                    <h3>Bowls</h3>
+                    <p>Egg-cellent & Nutritious</p>
+                </div>
+                <div class="sub-category-card egg-color" onclick="showMenuItems('egg-combos', 'egg')">
+                    <img src="images/eggcombo.jpg" alt="Combos">
+                    <h3>Combos</h3>
+                    <p>Complete Meals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Non-Vegetarian Sub-Categories -->
+    <section id="nonveg-menu" class="menu-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title">Bold Flavours, Balanced Plates</h2>
+            <button class="back-btn" onclick="showSection('categories')"><i class="fas fa-arrow-left"></i> Back</button>
+            <div class="sub-category-grid">
+                <div class="sub-category-card nonveg-color" onclick="showMenuItems('nonveg-bowls', 'nonveg')">
+                    <img src="images/nbowl.jpeg" alt="Non-Veg Bowls">
+                    <h3>Bowls</h3>
+                    <p>Protein-Rich & Flavourful</p>
+                </div>
+                <div class="sub-category-card nonveg-color" onclick="showMenuItems('nonveg-combos', 'nonveg')">
+                    <img src="images/ncombo.jpeg" alt="Combos">
+                    <h3>Combos</h3>
+                    <p>Complete Meals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Items Section -->
+    <section id="menu-items" class="items-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title" id="menuItemsTitle">Bowls</h2>
+            <button class="back-btn" id="menuBackBtn" onclick="goBackToCategory()"><i class="fas fa-arrow-left"></i>
+                Back</button>
+            <div class="items-grid" id="itemsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout" class="checkout-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title">Checkout</h2>
+            <div class="checkout-container">
+                <div class="checkout-form">
+                    <h3>Your Details</h3>
+                    <form id="orderForm">
+                        <div class="form-group">
+                            <label for="customerName">Name</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number</label>
+                            <input type="tel" id="customerPhone" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="upi" required>
+                                    <span>UPI</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cash" required>
+                                    <span>Cash</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Place Order</button>
+                    </form>
+                </div>
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutItems"></div>
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span id="checkoutTotal">₹0</span>
+                    </div>
+                    <p class="bulk-order-msg-summary">Bulk orders? Call <a href="tel:8618151189">8618151189</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="founder-section">
+                    <div class="founder-image">
+                        <img src="images/honnusri.jpg" alt="Honnusri - Founder">
+                    </div>
+                    <div class="founder-info">
+                        <h3>Meet Our Founder - Honnusri</h3>
+                        <p>Healthy Wealthy was born from a simple vision: to make healthy eating accessible, delicious,
+                            and enjoyable for everyone.</p>
+                        <p>Every recipe is crafted with care. From farm-fresh vegetables to organic grains, we believe
+                            that what goes into your body should be nothing but the best.</p>
+                        <p>For any queries, call us at <a href="tel:8618151189">8618151189</a></p>
+                    </div>
+                </div>
+                <div class="timings-section">
+                    <h3>Opening Hours</h3>
+                    <p><strong>Open every day except Monday</strong></p>
+                    <p><strong>Bowls &amp; Smoothies:</strong> 7–11 AM &amp; 5–10 PM</p>
+                    <p><strong>Combos:</strong> 5 PM onwards</p>
+                    <p><a href="tel:8618151189"><i class="fas fa-phone"></i> 8618151189</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Feel free to contact us!</h3>
+                    <p>For any queries, bulk orders, or feedback — call us anytime.</p>
+                    <div class="contact-details">
+                        <div class="contact-item highlight-phone">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:8618151189">8618151189</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:healthywealthy@gmail.com">healthywealthy@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Vijayanagar 2nd stage, Mysuru, Karnataka, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section section">
+        <div class="container">
+            <a href="tel:8618151189" class="section-phone"><i class="fas fa-phone"></i> 8618151189</a>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is your food 100% organic?</h3><i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We source all ingredients from certified organic farms.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How fresh is the food?</h3><i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>All meals are prepared fresh daily with no preservatives.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you accommodate dietary restrictions?</h3><i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Vegan, gluten-free options available. Call 8618151189 to customize.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What are your timings?</h3><i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Open daily except Monday. Bowls & Smoothies: 7–11 AM & 5–10 PM. Combos: 5 PM onwards.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I customize my bowl?</h3><i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Call <a href="tel:8618151189">8618151189</a> to place a custom order.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Bulk orders?</h3><i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>For bulk orders, contact us at <a href="tel:8618151189">8618151189</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Healthy Wealthy</h3>
+                    <p>Healthy Food for a Wealthy Mood</p>
+                    <a href="tel:8618151189" class="footer-phone"><i class="fas fa-phone"></i> 8618151189</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="javascript:void(0)" class="footer-nav" data-section="home">Home</a></li>
+                        <li><a href="javascript:void(0)" class="footer-nav" data-section="categories">Menu</a></li>
+                        <li><a href="javascript:void(0)" class="footer-nav" data-section="about">About</a></li>
+                        <li><a href="javascript:void(0)" class="footer-nav" data-section="contact">Contact Us</a></li>
+                        <li><a href="javascript:void(0)" class="footer-nav" data-section="faq">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Call for queries: <a href="tel:8618151189">8618151189</a> | &copy; 2026 Healthy Wealthy</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Thank You Modal -->
+    <div class="thankyou-modal" id="thankyouModal">
+        <div class="thankyou-content">
+            <div class="thankyou-check"><i class="fas fa-check-circle"></i></div>
+            <h2>Thank you, visit again!</h2>
+        </div>
+    </div>
+
+    <!-- Bulk Order Toast -->
+    <div class="bulk-toast" id="bulkToast">
+        <i class="fas fa-phone"></i>
+        <span>For bulk orders, contact <a href="tel:8618151189">8618151189</a></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

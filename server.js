@@ -260,10 +260,14 @@ app.get('*', (req, res) => {
 });
 
 // Start Server
-(async () => {
-  await initDb();
-  app.listen(PORT, () => {
-    console.log(`Healthy Wealthy server at http://localhost:${PORT}`);
-    console.log(`Admin orders: http://localhost:${PORT}/admin`);
-  });
-})();
+if (require.main === module) {
+  (async () => {
+    await initDb();
+    app.listen(PORT, () => {
+      console.log(`Healthy Wealthy server at http://localhost:${PORT}`);
+      console.log(`Admin orders: http://localhost:${PORT}/admin`);
+    });
+  })();
+}
+
+module.exports = app;
